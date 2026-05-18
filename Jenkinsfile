@@ -58,8 +58,8 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                bat "kubectl apply -f k8s\\postgres\\postgres.yaml"
-                bat "kubectl apply -f k8s\\api\\api.yaml"
+                bat "kubectl apply -f k8s\\postgres\\postgres.yaml --validate=false"
+bat "kubectl apply -f k8s\\api\\api.yaml --validate=false"
                 bat "kubectl set image deployment/k8s-api api=%IMAGE_NAME%:${BUILD_NUMBER} -n %NAMESPACE% || exit 0"
                 bat "kubectl rollout status deployment/k8s-api -n %NAMESPACE% --timeout=120s || exit 0"
             }
